@@ -2009,11 +2009,11 @@
 
   // ---------- Lista de la compra
   const SECCIONES = [
-    ['Fruta y verdura', ['fruta', 'verdura', 'manzana', 'platano', 'naranja', 'mandarina', 'limon', 'pera', 'uva', 'fresa', 'melon', 'sandia', 'piña', 'pina', 'kiwi', 'melocoton', 'aguacate', 'tomate', 'lechuga', 'cebolla', 'ajo', 'patata', 'zanahoria', 'pimiento', 'pepino', 'calabacin', 'berenjena', 'brocoli', 'coliflor', 'espinaca', 'champiñon', 'champinon', 'seta', 'perejil', 'cilantro', 'puerro', 'judia verde', 'ensalada', 'rucula', 'canonigo', 'calabaza', 'boniato', 'mango', 'cereza', 'ciruela', 'arandano', 'frambuesa', 'jengibre']],
+    ['Fruta y verdura', ['fruta', 'verdura', 'manzana', 'platano', 'naranja', 'mandarina', 'limon', 'pera', 'uva', 'fresa', 'melon', 'sandia', 'piña', 'pina', 'kiwi', 'melocoton', 'aguacate', 'tomate', 'lechuga', 'cebolla', 'ajo', 'patata', 'zanahoria', 'pimiento', 'pepino', 'calabacin', 'berenjena', 'brocoli', 'coliflor', 'espinaca', 'champiñon', 'champinon', 'seta', 'perejil', 'cilantro', 'puerro', 'judia verde', 'ensalada', 'rucula', 'canonigo', 'calabaza', 'boniato', 'mango', 'cereza', 'ciruela', 'arandano', 'frambuesa', 'jengibre', 'cebolleta', 'chalota', 'apio', 'lima', 'albahaca', 'menta', 'hierbabuena', 'col', 'guindilla', 'pak choi', 'brote de soja', 'brotes de soja']],
     ['Carne y pescado', ['carne', 'pollo', 'pechuga', 'muslo', 'ternera', 'cerdo', 'lomo', 'filete', 'hamburguesa', 'salchicha', 'chorizo', 'jamon', 'pavo', 'cordero', 'costilla', 'picada', 'pescado', 'salmon', 'merluza', 'atun fresco', 'bacalao', 'gamba', 'langostino', 'calamar', 'sepia', 'mejillon', 'dorada', 'lubina', 'sardina', 'boqueron', 'fiambre', 'embutido', 'salchichon', 'fuet', 'bacon', 'beicon', 'serrano', 'york']],
     ['Lácteos y huevos', ['leche', 'yogur', 'queso', 'mantequilla', 'nata', 'huevo', 'kefir', 'batido', 'cuajada', 'flan', 'natilla', 'requeson', 'mozzarella', 'margarina']],
     ['Panadería', ['pan', 'barra', 'baguette', 'bolleria', 'croissant', 'magdalena', 'tostada', 'biscote', 'pan de molde', 'bizcocho', 'tortilla de trigo', 'picos', 'regaña']],
-    ['Despensa', ['arroz', 'pasta', 'macarron', 'espagueti', 'fideo', 'harina', 'azucar', 'sal', 'aceite', 'vinagre', 'tomate frito', 'legumbre', 'lenteja', 'garbanzo', 'alubia', 'atun', 'conserva', 'sardinilla', 'aceituna', 'cafe', 'te', 'infusion', 'cacao', 'colacao', 'cereal', 'galleta', 'chocolate', 'mermelada', 'miel', 'especia', 'pimienta', 'oregano', 'caldo', 'sopa', 'mayonesa', 'ketchup', 'mostaza', 'salsa', 'frutos secos', 'almendra', 'nuez', 'patatas fritas', 'snack', 'avena', 'turron', 'mantecado', 'polvoron']],
+    ['Despensa', ['arroz', 'pasta', 'macarron', 'espagueti', 'fideo', 'harina', 'azucar', 'sal', 'aceite', 'vinagre', 'tomate frito', 'legumbre', 'lenteja', 'garbanzo', 'alubia', 'atun', 'conserva', 'sardinilla', 'aceituna', 'cafe', 'te', 'infusion', 'cacao', 'colacao', 'cereal', 'galleta', 'chocolate', 'mermelada', 'miel', 'especia', 'pimienta', 'oregano', 'caldo', 'sopa', 'mayonesa', 'ketchup', 'mostaza', 'salsa', 'frutos secos', 'almendra', 'nuez', 'patatas fritas', 'snack', 'avena', 'turron', 'mantecado', 'polvoron', 'crema de cacahuete', 'cacahuete', 'sesamo', 'tahini', 'semilla', 'leche de coco', 'coco', 'curry', 'comino', 'pimenton', 'canela', 'curcuma', 'azafran', 'laurel', 'maicena', 'levadura', 'pan rallado', 'panko', 'obleas', 'noodle', 'soja', 'salsa de soja', 'miso', 'nueces', 'pistacho', 'pasas', 'gelatina', 'vinagre de arroz', 'aceite de sesamo', 'caldo de pollo', 'caldo de pescado', 'caldo de carne', 'caldo de verduras', 'harina de maiz']],
     ['Bebidas', ['agua', 'refresco', 'coca', 'cola', 'fanta', 'nestea', 'aquarius', 'zumo', 'cerveza', 'vino', 'tinto', 'blanco', 'cava', 'ginebra', 'ron', 'whisky', 'tonica', 'gaseosa', 'bebida', 'red bull', 'monster']],
     ['Congelados', ['congelado', 'helado', 'pizza', 'croqueta', 'guisante', 'san jacobo', 'nugget', 'varitas', 'hielo']],
     ['Limpieza', ['detergente', 'suavizante', 'lejia', 'friegasuelos', 'lavavajillas', 'fairy', 'estropajo', 'bayeta', 'papel de cocina', 'servilleta', 'bolsa de basura', 'basura', 'limpiador', 'amoniaco', 'pastilla', 'ambientador', 'film', 'papel aluminio', 'aluminio', 'insecticida']],
@@ -2036,23 +2036,44 @@
   function guardarCompraLocal() { store.set('gastos.compra', JSON.stringify(compra)); }
   let syncT = null, sincronizando = false;
   function cambioCompra() { compra.sucio = true; guardarCompraLocal(); pintarCompra(); clearTimeout(syncT); syncT = setTimeout(syncCompra, 900); }
+  // Lo apuntado desde el cuaderno de recetas (pestaña «Buzón compra»): se suma a la lista una sola vez.
+  // «buzonHechas» son las filas ya sumadas; el script las quita del buzón al guardar la lista.
+  function recogerBuzon(filas) {
+    const hechas = compra.buzonHechas || [], vistas = hechas.slice(), nuevas = [];
+    (filas || []).forEach(f => { const k = vistas.indexOf(f.clave); if (k >= 0) vistas.splice(k, 1); else nuevas.push(f); });
+    if (!nuevas.length) return false;
+    nuevas.forEach(f => {
+      const ex = compra.items.find(x => norm(x.producto) === norm(f.producto));
+      if (ex) { ex.estado = 'Pendiente'; if (!ex.cantidad) ex.cantidad = f.cantidad; }
+      else {
+        const fr = (compra.frecuentes || []).find(x => norm(x.producto) === norm(f.producto));
+        compra.items.push({ id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6), producto: cap(f.producto), cantidad: f.cantidad, seccion: (fr && fr.seccion) || seccionDe(f.producto), estado: 'Pendiente', anadido: hoyIso() });
+      }
+    });
+    compra.buzonHechas = hechas.concat(nuevas.map(f => f.clave));
+    toast(nuevas.length === 1 ? 'Añadido 1 producto de tus recetas' : 'Añadidos ' + nuevas.length + ' productos de tus recetas');
+    return true;
+  }
   async function syncCompra() {
     if (sincronizando) { clearTimeout(syncT); syncT = setTimeout(syncCompra, 700); return; }
     if (!compra.sucio) return;
     sincronizando = true;
     const terminar = compra.porArchivar.length > 0;
     const items = compra.items.concat(compra.porArchivar.map(x => Object.assign({}, x, { estado: 'Comprado' })));
-    const enviados = JSON.stringify(compra.items);
+    const enviados = JSON.stringify(compra.items), buzonHechas = (compra.buzonHechas || []).slice();
+    let hayBuzon = false;
     $('cSync').textContent = 'Guardando…';
     try {
-      const r = await api({ action: 'compraSync', terminar, items: items.map(x => ({ producto: x.producto, cantidad: x.cantidad || '', seccion: x.seccion, estado: x.estado, anadido: x.anadido || '' })) }, true);
+      const r = await api({ action: 'compraSync', terminar, buzonHechas, items: items.map(x => ({ producto: x.producto, cantidad: x.cantidad || '', seccion: x.seccion, estado: x.estado, anadido: x.anadido || '' })) }, true);
       if (terminar) compra.porArchivar = [];
       compra.ultima = r.compra.ultima; compra.ultimaFecha = r.compra.ultimaFecha; compra.frecuentes = r.compra.frecuentes;
       if (JSON.stringify(compra.items) === enviados) compra.sucio = false;
+      compra.buzonHechas = (compra.buzonHechas || []).slice(buzonHechas.length);
+      hayBuzon = recogerBuzon(r.compra.buzon);
       $('cSync').textContent = 'Guardado';
     } catch (e) {
       $('cSync').textContent = e.offline ? 'Sin conexión: se guardará luego' : 'No se pudo guardar';
-    } finally { sincronizando = false; guardarCompraLocal(); pintarCompra(); }
+    } finally { sincronizando = false; if (hayBuzon) cambioCompra(); else { guardarCompraLocal(); pintarCompra(); } }
   }
   async function cargarCompra() {
     if (compra.sucio) { syncCompra(); return; }
@@ -2062,10 +2083,17 @@
       const prev = {}; compra.items.forEach(x => prev[norm(x.producto)] = x.id);
       compra.items = r.compra.items.map((x, i) => Object.assign({ id: prev[norm(x.producto)] || ('s' + Date.now() + i) }, x));
       compra.ultima = r.compra.ultima; compra.ultimaFecha = r.compra.ultimaFecha; compra.frecuentes = r.compra.frecuentes;
+      if (recogerBuzon(r.compra.buzon)) { cambioCompra(); return; }
       guardarCompraLocal(); if (state.tab === 'compra') pintarCompra();
     } catch (e) { /* sin conexión: se usa la copia del móvil */ }
   }
   window.addEventListener('online', () => { if (compra.sucio) syncCompra(); });
+  // al volver a la app (sin recargarla) se mira si hay productos nuevos de las recetas
+  let compraVista = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') { compraVista = Date.now(); return; }
+    if (Date.now() - compraVista > 15000 && store.get(K.url)) cargarCompra();
+  });
 
   function partirProductos(texto) {
     const t = palabrasANumeros(String(texto || ''));
