@@ -457,11 +457,16 @@
   <div style="height:12px"></div>
   <input class="amount-in" id="iImporte" inputmode="decimal" placeholder="0,00 €" autocomplete="off">
   <label for="iConcepto">Concepto</label>
-  <input id="iConcepto" type="text" placeholder="Nómina, paga extra, Interactive Brokers…" autocomplete="off" list="dlIng">
-  <datalist id="dlIng"><option value="Nómina"></option><option value="Paga extra"></option><option value="Interactive Brokers"></option><option value="Trade Republic"></option></datalist>
+  <input id="iConcepto" type="text" placeholder="Nómina, venta en Wallapop, Interactive Brokers…" autocomplete="off" list="dlIng">
+  <datalist id="dlIng"><option value="Nómina"></option><option value="Paga extra"></option><option value="Venta Wallapop"></option><option value="Interactive Brokers"></option><option value="Trade Republic"></option></datalist>
   <div class="row2">
     <div><label for="iFecha">Fecha</label><input id="iFecha" type="date"></div>
     <div><label for="iNotas">Notas</label><input id="iNotas" type="text" placeholder="Opcional" autocomplete="off"></div>
+  </div>
+  <div id="iCobroWrap">
+    <label>Forma de cobro</label>
+    <div class="chips" id="iCobros"></div>
+    <div class="hint" id="iCobroTxt" style="text-align:left;margin:6px 0 0"></div>
   </div>
   <label class="check" id="iRecWrap"><input type="checkbox" id="iRec"> Repetir cada mes (ingreso fijo, como la nómina)</label>
   <button class="btn primary" id="iSave">Guardar</button>
@@ -514,7 +519,7 @@
 <div class="sheet" id="sheetMon" role="dialog" aria-label="Monedero">
   <div class="grab"></div>
   <h3>Monedero</h3>
-  <div class="hint" style="text-align:left;margin:-4px 0 6px">El efectivo que llevas encima o tienes en casa. Baja solo cuando apuntas un gasto pagado en efectivo.</div>
+  <div class="hint" style="text-align:left;margin:-4px 0 6px">El efectivo que llevas encima o tienes en casa. Baja solo cuando apuntas un gasto pagado en efectivo y sube cuando apuntas un ingreso cobrado en efectivo.</div>
   <div class="total" id="monSaldo" style="font-size:36px">–</div>
   <label for="monImp">Cantidad</label>
   <input id="monImp" inputmode="decimal" placeholder="0,00 €" autocomplete="off">
@@ -589,7 +594,7 @@
 (() => {
   // Claves propias de esta app: no comparten nada con otras apps del mismo dominio
   const K = { url: 'gastos.scriptUrl', id: 'gastos.sheetId', cache: 'gastos.cache', tab: 'gastos.tab', theme: 'gastos.theme', pago: 'gastos.pago', cola: 'gastos.cola', visto: 'gastos.versionVista', privado: 'gastos.privado' };
-  const APP_VERSION = '1.1';
+  const APP_VERSION = '1.2';
   // Mismo orden y colores que la pestaña Categorías de la hoja
   const COLORES = ['#4E79A7','#F28E2B','#59A14F','#76B7B2','#E15759','#EDC948','#B07AA1','#FF9DA7','#9C755F','#79706E','#17BECF','#BAB0AC',
     '#2E8B57','#D37295','#B6992D','#499894','#FFBE7D','#A0CBE8','#8CD17D','#D4A6C8','#F1CE63','#86BCB6','#FF9D9A','#D7B5A6'];
@@ -835,7 +840,7 @@
     $('totalSub').textContent = nTxt;
     $('movCount').textContent = nTxt;
     $('movTotal').textContent = eur.format(total);
-    if (!(d.version >= 5) && !pintar.avisado) { pintar.avisado = true; toast('Actualiza el script de la hoja a la versión ' + APP_VERSION + ' para que todo funcione'); }
+    if (!(d.version >= 5 && d.cobros) && !pintar.avisado) { pintar.avisado = true; toast('Actualiza el script de la hoja a la versión ' + APP_VERSION + ' para que todo funcione'); }
     pintarPrevision(d, total);
     if (state.vista === 'anio') pintarAnio(d);
     if (d.generados > 0) toast(d.generados === 1 ? 'Se ha apuntado 1 gasto fijo de este mes' : 'Se han apuntado ' + d.generados + ' gastos fijos');
@@ -987,7 +992,7 @@
     const apo = x.tipo !== 'Ingreso';
     return `<div class="mov" ${pend ? '' : 'data-i="' + i + '"'}>
       <div class="badge" style="background:${apo ? '#4E79A7' : '#59A14F'}">${apo ? 'In' : '+'}</div>
-      <div class="info"><div class="c">${esc(x.concepto)}${pend ? '<span class="pill pend">pendiente</span>' : ''}</div><div class="k">${apo ? 'Aportación a inversión' : 'Ingreso'}${x.notas ? ' · ' + esc(x.notas) : ''}</div></div>
+      <div class="info"><div class="c">${esc(x.concepto)}${pend ? '<span class="pill pend">pendiente</span>' : ''}</div><div class="k">${apo ? 'Aportación a inversión' : 'Ingreso'}${x.cobro ? ' · ' + esc(x.cobro) : ''}${x.notas ? ' · ' + esc(x.notas) : ''}</div></div>
       <div class="a">${apo ? '' : '+'}${eur.format(x.importe)}</div></div>`;
   }
 
@@ -1570,8 +1575,15 @@
   };
 
   // ---------- Ingresos
+  // La forma de cobro solo se enseña si el script de la hoja sabe guardarla (envía «cobros»)
+  function elegirCobro(c) {
+    state.cobro = c || null;
+    $('iCobros').querySelectorAll('.chip').forEach(b => { const on = b.dataset.c === state.cobro; b.classList.toggle('on', on); b.style.background = on ? 'var(--text)' : ''; b.style.color = on ? 'var(--bg)' : ''; });
+    $('iCobroTxt').textContent = state.cobro === 'Efectivo' ? 'Se suma a tu monedero.' : '';
+  }
   function elegirTipo(t) {
     state.tipo = t;
+    $('iCobroWrap').classList.toggle('hidden', t !== 'Ingreso' || !(state.datos && state.datos.cobros));
     $('iTipos').querySelectorAll('.chip').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.style.background = on ? (t === 'Ingreso' ? '#59A14F' : '#4E79A7') : ''; });
   }
   $('iTipos').querySelectorAll('.chip').forEach(b => b.onclick = () => elegirTipo(b.dataset.t));
@@ -1583,6 +1595,9 @@
     $('iConcepto').value = x ? x.concepto : '';
     $('iFecha').value = x ? x.fecha : fechaHoy();
     $('iNotas').value = x ? x.notas : '';
+    $('iCobros').innerHTML = ((state.datos && state.datos.cobros) || []).map(c => `<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    $('iCobros').querySelectorAll('.chip').forEach(b => b.onclick = () => elegirCobro(b.dataset.c === state.cobro ? null : b.dataset.c));
+    elegirCobro(x ? x.cobro : null);
     $('iDelete').classList.toggle('hidden', !x);
     $('iRecWrap').classList.toggle('hidden', !!x); $('iRec').checked = false;
     $('iErr').textContent = '';
@@ -1595,11 +1610,11 @@
     if (!(importe > 0)) { $('iErr').textContent = 'Escribe un importe'; return; }
     if (!concepto) { $('iErr').textContent = 'Escribe un concepto'; return; }
     if (!fecha) { $('iErr').textContent = 'Elige una fecha'; return; }
-    const ing = { fecha, tipo: state.tipo, concepto, importe, notas: $('iNotas').value.trim() };
+    const ing = { fecha, tipo: state.tipo, concepto, importe, notas: $('iNotas').value.trim(), cobro: state.tipo === 'Ingreso' ? state.cobro || '' : '' };
     $('iSave').disabled = true; $('iErr').textContent = ''; loading(true);
     try {
       if (state.editIng) {
-        const x = state.editIng, antes = { fecha: x.fecha, tipo: x.tipo, concepto: x.concepto, importe: x.importe, notas: x.notas || '' };
+        const x = state.editIng, antes = { fecha: x.fecha, tipo: x.tipo, concepto: x.concepto, importe: x.importe, notas: x.notas || '', cobro: x.cobro || '' };
         await api({ action: 'editarIngreso', fila: x.fila, original: { concepto: x.concepto, importe: x.importe }, ing }, true);
         cerrar();
         ofrecerDeshacer('Ingreso actualizado', () => api({ action: 'editarIngreso', fila: x.fila, original: { concepto: ing.concepto, importe: ing.importe, fecha: ing.fecha }, ing: antes }, true));
@@ -1620,7 +1635,7 @@
     $('iDelete').disabled = true; loading(true);
     try {
       await api({ action: 'borrarIngreso', fila: x.fila, concepto: x.concepto, importe: x.importe, fecha: x.fecha }, true); cerrar();
-      const copia = { fecha: x.fecha, tipo: x.tipo, concepto: x.concepto, importe: x.importe, notas: x.notas || '' };
+      const copia = { fecha: x.fecha, tipo: x.tipo, concepto: x.concepto, importe: x.importe, notas: x.notas || '', cobro: x.cobro || '' };
       ofrecerDeshacer('Ingreso borrado', () => api({ action: 'nuevoIngreso', ing: copia }, true));
       await cargar();
     }
@@ -1784,6 +1799,7 @@
 
   // ---------- Bienvenida y novedades
   const NOVEDADES = [
+    '<b>Forma de cobro:</b> al apuntar un ingreso puedes elegir Transferencia, Bizum, Efectivo o PayPal. Si es en efectivo, se suma solo al monedero.',
     '<b>Ingresos fijos:</b> al crear un ingreso puedes marcar «Repetir cada mes» (por ejemplo, la nómina) y se apuntará solo.',
     '<b>Dictado mejorado:</b> entiende «3,90 parking Balme día 12 de noviembre», «tres noventa», «el 12/11», «el lunes» y «con Bizum / en efectivo». Si te paras a mitad de frase, sigue escuchando.',
     '<b>Categorías nuevas:</b> en Ajustes › Categorías y presupuestos ya puedes añadir categorías con «+ Añadir categoría».',
